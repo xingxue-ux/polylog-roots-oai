@@ -5,6 +5,7 @@
 本仓库给出一份论文级推演：以 OpenAI 的 Lean 4 库 OAI 中**已机器核验**的定理 `DirichletOverOne.assembled`（即 `DirichletOver F1`）为外部输入，推出所有阶 \(n\ge2\) 的多对数在单位根处的相对超越次数公式；\(n=3\) 即三次对数情形。
 
 - 论文：[`paper/roots-of-unity-polylogs.md`](paper/roots-of-unity-polylogs.md)
+- 状态报告：[`docs/STATUS.md`](docs/STATUS.md)
 - 计数脚本：[`scripts/root_rank_table.py`](scripts/root_rank_table.py)
 - 结果：[`results/root_rank_table.md`](results/root_rank_table.md)、[`results/root_rank_table.json`](results/root_rank_table.json)
 
