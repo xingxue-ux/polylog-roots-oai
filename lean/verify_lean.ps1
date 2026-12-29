@@ -25,7 +25,7 @@ if (-not (Test-Path $MathlibDir)) {
 $libdir = Join-Path $MathlibDir ".lake\build\lib\lean\PolylogRank"
 New-Item -ItemType Directory -Path $libdir -Force | Out-Null
 
-$modules = @("LinearForms", "Trdeg")
+$modules = @("LinearForms", "Trdeg", "FieldAdjoin")
 
 Push-Location $MathlibDir
 try {

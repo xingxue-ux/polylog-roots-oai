@@ -35,13 +35,15 @@
 
 ### Lean 形式化（已编译的部分）
 
-[`lean/PolylogRank/LinearForms.lean`](lean/PolylogRank/LinearForms.lean) 与 [`lean/PolylogRank/Trdeg.lean`](lean/PolylogRank/Trdeg.lean) 已在本机 Mathlib v4.34.1 工作区中由 Lean 4.34.1 内核编译通过：
+[`lean/PolylogRank/LinearForms.lean`](lean/PolylogRank/LinearForms.lean)、[`lean/PolylogRank/Trdeg.lean`](lean/PolylogRank/Trdeg.lean) 与 [`lean/PolylogRank/FieldAdjoin.lean`](lean/PolylogRank/FieldAdjoin.lean) 已在本机 Mathlib v4.34.1 工作区中由 Lean 4.34.1 内核编译通过：
 
 - `exists_right_inv_of_linearIndependent_rows`：行满秩矩阵有右逆；
 - `algebraicIndependent_linearForms`：代数独立族上的线性无关线性形式仍代数独立；
 - `trdeg_algebraAdjoin_of_algebraicIndependent`：代数独立有限族生成代数的超越次数等于族的基数；
 - `trdeg_linearForms_of_independent_rows`：线性无关行对应的线性形式生成代数的超越次数等于行数；
-- `trdeg_algebraAdjoin_linearForms_eq_finrank`：**抽象秩定理**——由系数矩阵 `C` 的线性形式生成的代数的超越次数 = `C` 的行空间维数（`finrank`）。
+- `trdeg_algebraAdjoin_linearForms_eq_finrank`：**抽象秩定理（子代数版）**——由系数矩阵 `C` 的线性形式生成的代数的超越次数 = `C` 的行空间维数（`finrank`）；
+- `trdeg_intermediateField_adjoin_eq_algebra_adjoin`：对任意 `S`，`IntermediateField.adjoin K S` 与 `Algebra.adjoin K S` 的超越次数相同（代数扩张不改变超越次数）；
+- `trdeg_intermediateFieldAdjoin_linearForms_eq_finrank`：**论文中的生成域版抽象秩定理**——由线性形式生成的域 `IntermediateField.adjoin` 的超越次数 = `C` 的行空间维数。
 
 `lean/verify_lean.ps1` 给出本机完整重编译命令；`lean/PolylogRank/Main.lean` 的公理审计输出为
 
@@ -51,9 +53,11 @@
 'PolylogRank.trdeg_algebraAdjoin_of_algebraicIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PolylogRank.trdeg_linearForms_of_independent_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PolylogRank.trdeg_algebraAdjoin_linearForms_eq_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolylogRank.trdeg_intermediateField_adjoin_eq_algebra_adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PolylogRank.trdeg_intermediateFieldAdjoin_linearForms_eq_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-无 `sorry`，无额外公理。注意：这里的 `trdeg_algebraAdjoin_linearForms_eq_finrank` 是相对 **`Algebra.adjoin`（子代数）** 陈述的；它与论文中 `IntermediateField.adjoin`（生成的域）的超越次数相同（标准事实），该桥接以及 Dirichlet L-值实例化、OAI 的 `DirichletOverOne.assembled` 接入待下一步完成。
+无 `sorry`，无额外公理。生成域版的秩定理现已与论文定理 A 的抽象形式一致；Dirichlet L-值实例化、OAI 的 `DirichletOverOne.assembled` 接入仍待下一步。
 - **只处理单位根处**的 \(\mathrm{Li}_n\)，不是任意有理点 \(q\) 的秩公式。任意有理点情形参见我们之前的条件性笔记 [`trilog-rank-degree-five`](https://github.com/xingxue-ux/trilog-rank-degree-five)（依赖 Derrab 论文的 (O),(R)）。
 - **不是五度 Ramakrishnan，也不依赖 Goel 预印本**。这里没有定义 \(K_5\) 或 Beilinson 调节子。
 - 定理证明中的 π^n 事实（奇偶性不匹配的原始 L-值属于 \(\overline{\mathbb Q}\pi^n\subset\mathbb F_1\)）是经典 Dirichlet L-值显式公式，本仓库未在 Lean 中形式化。

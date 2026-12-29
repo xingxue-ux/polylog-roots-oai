@@ -33,8 +33,10 @@
 | `trdeg_algebraAdjoin_of_algebraicIndependent` | `Trdeg.lean` | 代数独立有限族生成的代数之超越次数 = 基数 |
 | `trdeg_linearForms_of_independent_rows` | `Trdeg.lean` | 线性无关行对应的线性形式生成代数之超越次数 = 行数 |
 | `trdeg_algebraAdjoin_linearForms_eq_finrank` | `Trdeg.lean` | 系数矩阵行空间维数 = 线性形式生成代数之超越次数 |
+| `trdeg_intermediateField_adjoin_eq_algebra_adjoin` | `FieldAdjoin.lean` | 对任意 `S`，`IntermediateField.adjoin K S` 与 `Algebra.adjoin K S` 的超越次数相同 |
+| `trdeg_intermediateFieldAdjoin_linearForms_eq_finrank` | `FieldAdjoin.lean` | **生成域版抽象秩定理**：线性形式生成域的超越次数 = 系数矩阵行空间维数 |
 
-审计：`Main.lean` 中五条定理的公理依赖均为 `[propext, Classical.choice, Quot.sound]`，无 `sorry`、无额外公理。本机完整重编译命令为 `powershell -ExecutionPolicy Bypass -File lean/verify_lean.ps1`。
+审计：`Main.lean` 中七条定理的公理依赖均为 `[propext, Classical.choice, Quot.sound]`，无 `sorry`、无额外公理。本机完整重编译命令为 `powershell -ExecutionPolicy Bypass -File lean/verify_lean.ps1`。
 
 ### 计算核对
 
@@ -48,15 +50,13 @@
 ## 未完成 / 边界
 
 1. **Lean 中尚未 `import OAI`**：本机已解压 OAI 源码（4,054 个 `.lean` 模块，来自 FourRows-Lean 的 `vendor/openai-lean.zip`，commit `0a7d702...`）到 `Li2Transcendental-解读/oai_base/`，但尚未编译。本机 15 GB RAM / 8 核，OAI 完整构建按上游说明需数小时和大量内存。因此 Lean 文件中目前没有直接引用 `DirichletOverOne.assembled`；论文以该上游机器核验定理为黑箱输入。
-2. **`Algebra.adjoin` → `IntermediateField.adjoin` 桥接**：`Trdeg.lean` 的秩定理对子代数 `Algebra.adjoin` 陈述。它与论文中的生成域 `IntermediateField.adjoin` 的超越次数相同（标准代数事实：代数扩张不改变超越次数），但此桥接尚未形式化。
-3. **π^n 事实未形式化**：不匹配奇偶性的原始 L-值属于 \(\overline{\mathbb Q}\pi^n\subset\mathbb F_1\) 是经典 Dirichlet L-值显式公式；论文未证明，Lean 未形式化。
-4. **Dirichlet 特征计数的 Lean 形式化**：目前只有 Python 精确枚举与断言，尚未在 Lean 中证明。
-5. **一般有理点的秩公式**：仍停留在 `trilog-rank-degree-five` 中依赖 Derrab (O),(R) 的条件性形式；本文只处理单位根处。
-6. **不是五度 Ramakrishnan**：没有定义 \(K_5\)、Beilinson 调节子或 Bloch 群，也不声称调节子单射性。
+2. **π^n 事实未形式化**：不匹配奇偶性的原始 L-值属于 \(\overline{\mathbb Q}\pi^n\subset\mathbb F_1\) 是经典 Dirichlet L-值显式公式；论文未证明，Lean 未形式化。
+3. **Dirichlet 特征计数的 Lean 形式化**：目前只有 Python 精确枚举与断言，尚未在 Lean 中证明。
+4. **一般有理点的秩公式**：仍停留在 `trilog-rank-degree-five` 中依赖 Derrab (O),(R) 的条件性形式；本文只处理单位根处。
+5. **不是五度 Ramakrishnan**：没有定义 \(K_5\)、Beilinson 调节子或 Bloch 群，也不声称调节子单射性。
 
 ## 后续可行步骤
 
-1. 在 Lean 中证明代数扩张下超越次数不变，桥接 `Algebra.adjoin` 与 `IntermediateField.adjoin`。
-2. 若资源允许，编译 OAI 的相关子集（至少覆盖 `DirichletOverOne.assembled` 的依赖闭包）并形式化 Dirichlet L-值到单位根多对数的傅里叶恒等式。
-3. 将特征计数 `φ(N)/2` 在 Lean 中证明。
-4. 若要攻一般有理点或五度 Ramakrishnan，需要新的算术输入（见此前仓库 `degree-five-ramakrishnan-proof` 的 §7.2 依赖状态）。
+1. 若资源允许，编译 OAI 的相关子集（至少覆盖 `DirichletOverOne.assembled` 的依赖闭包）并形式化 Dirichlet L-值到单位根多对数的傅里叶恒等式。
+2. 将特征计数 `φ(N)/2` 在 Lean 中证明。
+3. 若要攻一般有理点或五度 Ramakrishnan，需要新的算术输入（见此前仓库 `degree-five-ramakrishnan-proof` 的 §7.2 依赖状态）。

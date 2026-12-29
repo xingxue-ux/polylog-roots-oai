@@ -1,5 +1,6 @@
 import PolylogRank.LinearForms
 import PolylogRank.Trdeg
+import PolylogRank.FieldAdjoin
 
 open PolylogRank
 
@@ -8,3 +9,5 @@ open PolylogRank
 #print axioms PolylogRank.trdeg_algebraAdjoin_of_algebraicIndependent
 #print axioms PolylogRank.trdeg_linearForms_of_independent_rows
 #print axioms PolylogRank.trdeg_algebraAdjoin_linearForms_eq_finrank
+#print axioms PolylogRank.trdeg_intermediateField_adjoin_eq_algebra_adjoin
+#print axioms PolylogRank.trdeg_intermediateFieldAdjoin_linearForms_eq_finrank
