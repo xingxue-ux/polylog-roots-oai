@@ -1,0 +1,10 @@
+import PolylogRank.LinearForms
+import PolylogRank.Trdeg
+
+open PolylogRank
+
+#print axioms PolylogRank.exists_right_inv_of_linearIndependent_rows
+#print axioms PolylogRank.algebraicIndependent_linearForms
+#print axioms PolylogRank.trdeg_algebraAdjoin_of_algebraicIndependent
+#print axioms PolylogRank.trdeg_linearForms_of_independent_rows
+#print axioms PolylogRank.trdeg_algebraAdjoin_linearForms_eq_finrank
